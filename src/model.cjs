@@ -17,7 +17,7 @@ function addTask(tasks, input) {
   const id = requiredText(input?.id, 'id');
   const title = requiredText(input?.title, 'title');
   if (tasks.some((task) => task.id.trim() === id)) throw new Error('Duplicate task id');
-  return [...tasks, { id, title, status: 'todo' }];
+  return [...tasks.map((task) => ({ ...task })), { id, title, status: 'todo' }];
 }
 
 function moveTask(tasks, id, status) {
@@ -26,17 +26,16 @@ function moveTask(tasks, id, status) {
   const index = tasks.findIndex((task) => task.id.trim() === taskId);
   if (index === -1) throw new Error('Task not found');
   const current = tasks[index];
-  if (current.status === status) return [...tasks];
-  if (statuses.indexOf(status) !== statuses.indexOf(current.status) + 1) {
+  if (current.status !== status && statuses.indexOf(status) !== statuses.indexOf(current.status) + 1) {
     throw new Error('Invalid task status transition');
   }
-  return tasks.map((task, position) => position === index ? { ...task, status } : task);
+  return tasks.map((task, position) => position === index ? { ...task, status } : { ...task });
 }
 
 function filterTasks(tasks, status) {
-  if (status === null) return [...tasks];
-  assertStatus(status);
-  return tasks.filter((task) => task.status === status);
+  if (status !== null) assertStatus(status);
+  const matches = status === null ? tasks : tasks.filter((task) => task.status === status);
+  return matches.map((task) => ({ ...task }));
 }
 
 module.exports = { addTask, moveTask, filterTasks };

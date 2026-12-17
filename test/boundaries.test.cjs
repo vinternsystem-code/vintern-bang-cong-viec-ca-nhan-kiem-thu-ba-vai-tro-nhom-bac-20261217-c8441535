@@ -47,3 +47,19 @@ test('reject backward, skipped, and unknown transitions', () => {
   const completed = moveTask(items, 'a', 'done');
   assert.throws(() => moveTask(completed, 'a', 'doing'), /Invalid/);
 });
+
+test('each result owns its records, including unchanged and filtered tasks', () => {
+  const initial = [{ id: 'a', title: 'one', status: 'todo' }];
+  const results = [
+    addTask(initial, { id: 'b', title: 'two' }),
+    moveTask(initial, 'a', 'todo'),
+    moveTask(initial, 'a', 'doing'),
+    filterTasks(initial, null),
+    filterTasks(initial, 'todo'),
+  ];
+  for (const result of results) {
+    assert.notEqual(result[0], initial[0]);
+    result[0].title = 'edited result';
+    assert.equal(initial[0].title, 'one');
+  }
+});
