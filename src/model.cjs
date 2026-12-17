@@ -26,6 +26,7 @@ function moveTask(tasks, id, status) {
   const index = tasks.findIndex((task) => task.id.trim() === taskId);
   if (index === -1) throw new Error('Task not found');
   const current = tasks[index];
+  assertStatus(current.status);
   if (current.status !== status && statuses.indexOf(status) !== statuses.indexOf(current.status) + 1) {
     throw new Error('Invalid task status transition');
   }

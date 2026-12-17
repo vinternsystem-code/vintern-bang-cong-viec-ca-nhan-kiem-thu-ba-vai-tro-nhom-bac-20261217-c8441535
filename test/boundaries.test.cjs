@@ -63,3 +63,9 @@ test('each result owns its records, including unchanged and filtered tasks', () 
     assert.equal(initial[0].title, 'one');
   }
 });
+
+test('reject an existing task whose stored status is invalid', () => {
+  const initial = [{ id: 'a', title: 'one', status: 'unknown' }];
+  assert.throws(() => moveTask(initial, 'a', 'todo'), /Unknown task status/);
+  assert.equal(initial[0].status, 'unknown');
+});
