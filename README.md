@@ -1,36 +1,24 @@
 # Bảng công việc cá nhân
 
-Module công việc với ba trạng thái todo/doing/done; tạo, chuyển trạng thái đúng thứ tự và lọc danh sách.
+Bài nộp tổng hợp cho đề MINI-TASKS-V1 phiên bản 2. Dùng Node.js 22 trở lên. Module chạy trên mảng trong bộ nhớ. Kéo thả bằng giao diện, phân quyền, deadline, thông báo và lưu qua SQL nằm ngoài đề.
 
-## Chuẩn bị
-Node.js 22 trở lên. Không cần npm install, database, tài khoản cloud hay secret. Mở terminal ngay thư mục chứa package.json.
+## Hợp đồng
 
-## Chạy và hiểu kết quả
-- node demo.cjs: xem dữ liệu giả và các hàm phải hoàn thành; lệnh này chưa chạy nghiệp vụ.
-- node demo.cjs --run: chạy một tình huống; ban đầu báo TODO và exit 2 là có chủ đích.
-- node --test test/acceptance.test.cjs: kiểm tiêu chí công khai; ban đầu đỏ vì src/model.cjs chưa hoàn thành.
-- Sau khi làm bài, hai lệnh cuối phải exit 0. Test xanh chưa đồng nghĩa đã được giảng viên chấm đạt.
+| Hàm | Ví dụ hợp lệ | Ví dụ bị từ chối |
+| --- | --- | --- |
+| addTask(tasks, {id, title}) | Mã và tiêu đề được trim. Thêm mã " t2 " và tiêu đề " Git " sẽ sinh bản ghi t2, Git và trạng thái todo. Status từ input được bỏ qua. | Mã trùng sau trim, mã không phải chuỗi và tiêu đề rỗng. |
+| moveTask(tasks, id, status) | todo → doing → done. Yêu cầu lại trạng thái hiện tại trả mảng mới với nội dung giữ nguyên. | Bước nhảy todo → done, bước lùi done → doing, trạng thái lạ và mã không tồn tại. |
+| filterTasks(tasks, status hoặc null) | done trả các việc đã xong theo thứ tự gốc. null trả toàn bộ danh sách trong một mảng mới. | Trạng thái lạ hoặc giá trị khác những trạng thái đã định và null. |
 
-## Hợp đồng hàm
-- addTask(tasks, {id,title}) → mảng mới, status=todo
-- moveTask(tasks, id, status) → mảng mới
-- filterTasks(tasks, status|null) → mảng kết quả
-Mảng đầu vào chứa các bản ghi hợp lệ được tạo theo hợp đồng. Cần kiểm dữ liệu mới đi vào hàm; không đổi thứ tự hoặc ghi vào object gốc.
+Cả ba hàm không sửa mảng hay bản ghi đầu vào. Mã được coi là trùng sau khi loại bỏ khoảng trắng ở hai đầu. Việc mới luôn bắt đầu ở todo.
 
-## Quy tắc
-1. id/title là chuỗi đã trim không rỗng; id không trùng. Task mới luôn todo, không nhận status từ input.
-2. Chỉ todo→doing→done; giữ nguyên status là idempotent. Từ chối nhảy bước, lùi bước, status lạ hoặc id không tồn tại bằng Error.
-3. Lọc trước khi hiển thị; null trả tất cả, giữ thứ tự. Mọi hàm không sửa mảng/object input.
+## Kết quả chạy trên Node.js 22
 
-## Demo bàn giao
-- Tạo task, chuyển doing rồi done; lọc done thấy đúng task.
-- Gửi status=done khi tạo vẫn nhận todo.
-- Thử todo→done và done→doing: cả hai bị từ chối.
+| Lệnh | Starter nguyên gốc | Bản hoàn chỉnh |
+| --- | --- | --- |
+| node demo.cjs | Exit 0. In mẫu t1 đang ở todo. | Exit 0. In mẫu và cách chạy demo. |
+| node demo.cjs --run | Exit 2. filterTasks báo TODO như trạng thái ban đầu của đề. | Exit 0. Mẫu mới t2 bắt đầu ở todo, sau đó chuyển qua doing và xuất hiện trong kết quả lọc done. |
+| node --test test/acceptance.test.cjs | Exit 1. Bộ kiểm thử công khai báo lỗi ở những hàm TODO. | Exit 0. Cả hai ca công khai qua. |
+| node --test test/acceptance.test.cjs test/boundaries.test.cjs | Chạy trên bản hoàn chỉnh. | Exit 0. Cả năm ca qua, gồm ba ca dữ liệu biên. |
 
-## Ngoài phạm vi
-Kéo thả Kanban; Phân quyền nhóm; Deadline và thông báo. Không mở rộng thành ứng dụng production. Có thể thêm giao diện sau khi core đã đạt, nhưng không thay hợp đồng hàm.
-
-## Nộp bài
-Giữ chữ ký export, thêm kiểm thử biên, ghi lệnh/kết quả và giới hạn trong README. Commit code vào repository được giao, gửi link PR và SHA theo luồng nộp bài của V-Intern. Không đưa credential hoặc thông tin sinh viên thật vào bài.
-
-Starter là đề để hoàn thành. P03 sẽ kiểm lời giải, biến thể lỗi và runner riêng; gói này không chứa hidden test/lời giải hay suite binding đã tin cậy.
+Kết quả chi tiết từng lệnh và mã thoát được ghi trong [commands.json](commands.json). Đây là bản ghi lần chạy tại máy làm bài. Kết quả runner độc lập của V-INTERN được gắn với commit trong hồ sơ bài nộp.
