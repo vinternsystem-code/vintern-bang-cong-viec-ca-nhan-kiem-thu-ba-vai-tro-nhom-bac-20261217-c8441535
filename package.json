@@ -1,0 +1,13 @@
+{
+  "name": "vintern-mini-tasks",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Module công việc với ba trạng thái todo/doing/done; tạo, chuyển trạng thái đúng thứ tự và lọc danh sách.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "demo": "node demo.cjs",
+    "test": "node --test test/acceptance.test.cjs"
+  }
+}
