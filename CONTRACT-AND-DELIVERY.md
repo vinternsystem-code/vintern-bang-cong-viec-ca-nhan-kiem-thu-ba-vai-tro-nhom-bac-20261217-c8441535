@@ -1,28 +1,34 @@
 # Bảng công việc cá nhân
 
-Bài nộp tổng hợp cho đề MINI-TASKS-V1 phiên bản 2. Dùng Node.js 22 trở lên. Module chạy trên mảng trong bộ nhớ. Kéo thả bằng giao diện, phân quyền, deadline, thông báo và lưu qua SQL nằm ngoài đề.
+Bài mẫu MINI-TASKS-V1 phiên bản 2 xử lý một mảng công việc trong bộ nhớ. Ba hàm tạo, đổi trạng thái và lọc bản ghi mà không sửa mảng hoặc đối tượng đầu vào. Không có giao diện, đăng nhập, cơ sở dữ liệu, lịch hạn hoặc gửi thông báo.
 
-## Hợp đồng
+## Chạy lại từ thư mục được giao
 
-| Hàm | Ví dụ hợp lệ | Ví dụ bị từ chối |
-| --- | --- | --- |
-| addTask(tasks, {id, title}) | Mã và tiêu đề được trim. Thêm mã " t2 " và tiêu đề " Git " sẽ sinh bản ghi t2, Git và trạng thái todo. Status từ input được bỏ qua. | Mã trùng sau trim, mã không phải chuỗi và tiêu đề rỗng. |
-| moveTask(tasks, id, status) | todo → doing → done. Yêu cầu lại trạng thái hiện tại trả mảng mới với nội dung giữ nguyên. | Bước nhảy todo → done, bước lùi done → doing, trạng thái lạ và mã không tồn tại. |
-| filterTasks(tasks, status hoặc null) | done trả các việc đã xong theo thứ tự gốc. null trả toàn bộ danh sách trong một mảng mới. | Trạng thái lạ hoặc giá trị khác những trạng thái đã định và null. |
+Dùng Node.js 22 trên máy sạch. Mở PR #1 của repository được giao và lấy SHA từ mục Commits. Tạo một thư mục trống, clone repository thử vào đó, rồi checkout commit của PR ở chế độ detached. Mở terminal ngay tại thư mục chứa package.json. Lệnh node --version phải trả v22 trở lên. Không cần tải dependency, đặt biến môi trường hoặc đăng nhập dịch vụ để chạy bài.
 
-Cả ba hàm không sửa mảng hay bản ghi đầu vào. Mã được coi là trùng sau khi loại bỏ khoảng trắng ở hai đầu. Việc mới luôn bắt đầu ở todo.
+1. Chạy node demo.cjs để xem dữ liệu mẫu.
+2. Chạy node demo.cjs --run để thực hiện kịch bản đầy đủ. Kết thúc với exit 0.
+3. Chạy node --test test/acceptance.test.cjs. Hai ca công khai đạt, exit 0.
+4. Chạy node --test test/acceptance.test.cjs test/boundaries.test.cjs. Cả tám ca đạt, exit 0.
 
-## Kết quả chạy trên Node.js 22
+## Kịch bản demo
 
-| Lệnh | Starter nguyên gốc | Bản hoàn chỉnh |
-| --- | --- | --- |
-| node demo.cjs | Exit 0. In mẫu t1 đang ở todo. | Exit 0. In mẫu và cách chạy demo. |
-| node demo.cjs --run | Exit 2. filterTasks báo TODO như trạng thái ban đầu của đề. | Exit 0. Mẫu mới t2 bắt đầu ở todo, sau đó chuyển qua doing và xuất hiện trong kết quả lọc done. |
-| node --test test/acceptance.test.cjs | Exit 1. Bộ kiểm thử công khai báo lỗi ở những hàm TODO. | Exit 0. Cả hai ca công khai qua. |
-| node --test test/acceptance.test.cjs test/boundaries.test.cjs | Chạy trên bản hoàn chỉnh. | Exit 0. 8 ca qua, gồm 6 ca dữ liệu biên. |
+1. Tạo t2 với tiêu đề Viết kiểm thử và gửi status=done. Quan sát trạng thái ban đầu vẫn là todo.
+2. Đưa t2 lần lượt sang doing rồi done. Lọc done và kiểm tra chỉ có t2 trong kết quả.
+3. Lấy lại dữ liệu lúc t2 vừa tạo và thử nhảy từ todo sang done. Module báo Invalid task status transition và giữ nguyên t2.
+4. Ở dữ liệu lúc t2 đã hoàn thành, thử lùi từ done sang doing. Module báo cùng lỗi và giữ nguyên t2.
+5. Chạy bộ ca biên để xem cách chặn mã trùng, trạng thái lạ và id không tồn tại. Bộ này cũng kiểm thứ tự, chuẩn hóa mã, lỗi tiêu đề trống và tính độc lập của các đối tượng trả về.
 
-Kết quả chi tiết từng lệnh và mã thoát được ghi trong [commands.json](commands.json). Đây là bản ghi lần chạy tại máy làm bài. Kết quả runner độc lập của V-INTERN được gắn với commit trong hồ sơ bài nộp.
+## Hợp đồng module
 
-## Commit bàn giao
+| Hàm | Hành vi |
+| --- | --- |
+| addTask(tasks, {id, title}) | Trim mã và tiêu đề. Chặn dữ liệu sai hoặc mã trùng. Thêm bản ghi todo. |
+| moveTask(tasks, id, status) | Chỉ cho phép todo → doing → done hoặc gửi lại chính trạng thái hiện tại. Id lạ, trạng thái lạ, nhảy bước và lùi bước đều bị từ chối. |
+| filterTasks(tasks, status hoặc null) | Lọc đúng trạng thái và giữ thứ tự. null lấy toàn bộ. Trạng thái lạ bị từ chối. |
 
-Commit triển khai module và các ca biên trong PR #1: e21466b81bc11c90b7a168a4b20af0788d35d72b. V-INTERN ghi nhận commit hiện hành của PR cho từng lần nộp.
+## Bằng chứng và bàn giao
+
+[commands.json](commands.json) ghi lệnh, mã thoát và quan sát khi chạy starter gốc và bài làm. Starter gốc in dữ liệu mẫu thành công với exit 0. Chạy nghiệp vụ trên starter gốc báo TODO của filterTasks với exit 2. Hai ca công khai của starter gốc có một ca thất bại do addTask chưa triển khai, nên tiến trình thoát với exit 1. Kết quả kiểm thử của bài hoàn thành được ghi ở nhóm completed.
+
+PR #1 là liên kết bàn giao. SHA chính xác của bài nộp nằm trong mục Commits của PR, phần mô tả PR và bản ghi headSha của V-INTERN. Chọn đúng SHA đó khi checkout để chạy lại. package.json không có dependencies, devDependencies hay optionalDependencies. Các tệp chỉ chứa module, tài liệu, test và dữ liệu tổng hợp t1/t2.
