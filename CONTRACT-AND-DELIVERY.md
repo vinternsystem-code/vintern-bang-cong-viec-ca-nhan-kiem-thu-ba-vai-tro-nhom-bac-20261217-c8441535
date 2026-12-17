@@ -22,3 +22,7 @@ Cả ba hàm không sửa mảng hay bản ghi đầu vào. Mã được coi là
 | node --test test/acceptance.test.cjs test/boundaries.test.cjs | Chạy trên bản hoàn chỉnh. | Exit 0. Cả năm ca qua, gồm ba ca dữ liệu biên. |
 
 Kết quả chi tiết từng lệnh và mã thoát được ghi trong [commands.json](commands.json). Đây là bản ghi lần chạy tại máy làm bài. Kết quả runner độc lập của V-INTERN được gắn với commit trong hồ sơ bài nộp.
+
+## Commit bàn giao
+
+Commit triển khai module và các ca biên trong PR #1: e21466b81bc11c90b7a168a4b20af0788d35d72b. V-INTERN ghi nhận commit hiện hành của PR cho từng lần nộp.
