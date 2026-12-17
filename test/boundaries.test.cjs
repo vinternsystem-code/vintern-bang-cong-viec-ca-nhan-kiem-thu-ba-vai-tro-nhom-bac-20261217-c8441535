@@ -13,6 +13,13 @@ test('normalize new text and reject equivalent ids', () => {
   assert.throws(() => addTask(items, { id: 'b', title: '\t' }), /title/);
 });
 
+test('normalize legacy stored identifiers without altering the source records', () => {
+  const input = Object.freeze([Object.freeze({ id: ' old ', title: 'Old task', status: 'todo' })]);
+  assert.throws(() => addTask(input, { id: 'old', title: 'Duplicate' }), /Duplicate/);
+  assert.equal(moveTask(input, 'old', 'doing')[0].status, 'doing');
+  assert.deepEqual(input[0], { id: ' old ', title: 'Old task', status: 'todo' });
+});
+
 test('return new arrays and preserve order and frozen records', () => {
   const initial = Object.freeze([
     Object.freeze({ id: 'a', title: 'one', status: 'todo' }),

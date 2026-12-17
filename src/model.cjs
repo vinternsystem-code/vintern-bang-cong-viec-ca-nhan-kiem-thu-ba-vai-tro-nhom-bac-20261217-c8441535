@@ -16,14 +16,14 @@ function assertStatus(status) {
 function addTask(tasks, input) {
   const id = requiredText(input?.id, 'id');
   const title = requiredText(input?.title, 'title');
-  if (tasks.some((task) => task.id === id)) throw new Error('Duplicate task id');
+  if (tasks.some((task) => task.id.trim() === id)) throw new Error('Duplicate task id');
   return [...tasks, { id, title, status: 'todo' }];
 }
 
 function moveTask(tasks, id, status) {
   const taskId = requiredText(id, 'id');
   assertStatus(status);
-  const index = tasks.findIndex((task) => task.id === taskId);
+  const index = tasks.findIndex((task) => task.id.trim() === taskId);
   if (index === -1) throw new Error('Task not found');
   const current = tasks[index];
   if (current.status === status) return [...tasks];

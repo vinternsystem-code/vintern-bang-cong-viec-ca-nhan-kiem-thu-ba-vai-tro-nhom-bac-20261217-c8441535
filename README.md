@@ -19,7 +19,7 @@ Cả ba hàm không sửa mảng hay bản ghi đầu vào. Mã được coi là
 | node demo.cjs | Exit 0. In mẫu t1 đang ở todo. | Exit 0. In mẫu và cách chạy demo. |
 | node demo.cjs --run | Exit 2. filterTasks báo TODO như trạng thái ban đầu của đề. | Exit 0. Mẫu mới t2 bắt đầu ở todo, sau đó chuyển qua doing và xuất hiện trong kết quả lọc done. |
 | node --test test/acceptance.test.cjs | Exit 1. Bộ kiểm thử công khai báo lỗi ở những hàm TODO. | Exit 0. Cả hai ca công khai qua. |
-| node --test test/acceptance.test.cjs test/boundaries.test.cjs | Chạy trên bản hoàn chỉnh. | Exit 0. Cả năm ca qua, gồm ba ca dữ liệu biên. |
+| node --test test/acceptance.test.cjs test/boundaries.test.cjs | Chạy trên bản hoàn chỉnh. | Exit 0. Cả sáu ca qua, gồm bốn ca dữ liệu biên. |
 
 Kết quả chi tiết từng lệnh và mã thoát được ghi trong [commands.json](commands.json). Đây là bản ghi lần chạy tại máy làm bài. Kết quả runner độc lập của V-INTERN được gắn với commit trong hồ sơ bài nộp.
 
